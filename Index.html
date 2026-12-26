@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+
+  <style>
+    :root {
+      --espresso: #35241d;
+      --coffee: #654534;
+      --cream: #faf4e9;
+      --gold: #bb8c51;
+      --muted: #75675d;
+      --border: #e4d8c8;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--espresso);
+      background:
+        radial-gradient(ellipse at top left, #e7d5ba, transparent 45%),
+        var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 720px;
+      padding: 24px 16px 40px;
+      margin: auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 22px 8px 26px;
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: #f3d7a9;
+      border: 3px solid var(--gold);
+      font-size: 34px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      color: var(--coffee);
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(32px, 7vw, 48px);
+      margin: 9px 0 5px;
+      line-height: 1.12;
+    }
+
+    .hero p, .sub, footer {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .card {
+      background: rgba(255,255,255,.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(20px, 5vw, 36px);
+      box-shadow: 0 14px 38px rgba(69,43,23,.08);
+    }
+
+    h2 {
+      font-size: 29px;
+      margin: 0 0 4px;
+    }
+
+    .sub { margin: 0 0 24px; font-size: 14px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    label.field {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      margin-bottom: 7px;
+    }
+
+    input:not([type="checkbox"]), select {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fffdf9;
+      color: var(--espresso);
+      font: inherit;
+      font-size: 16px;
+    }
+
+    input:focus, select:focus, button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .optional {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    .consents {
+      margin: 24px 0;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8f2e8;
+    }
+
+    .consents strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 10px 0;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--coffee);
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      margin: 2px 0 0;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      font: inherit;
+      font-weight: 650;
+    }
+
+    .primary {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 12px;
+      background: var(--espresso);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .primary:disabled { opacity: .7; cursor: wait; }
+
+    .link {
+      background: transparent;
+      color: var(--coffee);
+      text-decoration: underline;
+      padding: 10px;
+    }
+
+    .notice {
+      padding: 13px 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .error { background: #fce8e4; color: #852c20; }
+    .success { background: #e7f2e6; color: #24522b; }
+
+    .spinner {
+      width: 19px;
+      height: 19px;
+      border: 2px solid #ffffff66;
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    [hidden] { display: none !important; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      padding-top: 18px;
+    }
+
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: 1fr; }
+      .shell { padding: 12px 12px 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation-duration: 2s; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="logo" aria-label="Café logo placeholder">☕</div>
+      <div class="eyebrow">Café Membership</div>
+      <h1 id="POLISH">The Coffee Café</h1>
+      <p>Welcome to our café community.</p>
+    </header>
+
+    <section class="card">
+      <div id="registrationView">
+        <h2>Customer Registration</h2>
+        <p class="sub">Please complete the details below. * Required fields.</p>
+
+        <form id="registrationForm">
+          <div class="grid">
+            <div class="full">
+              <label class="field" for="name">Full Name *</label>
+              <input id="name" name="name" autocomplete="name"
+                minlength="2" maxlength="100"
+                placeholder="Your full name" required>
+            </div>
+
+            <div>
+              <label class="field" for="mobile">Mobile Number *</label>
+              <input id="mobile" name="mobile" type="tel"
+                inputmode="numeric" autocomplete="tel-national"
+                pattern="[6-9][0-9]{9}" maxlength="10"
+                placeholder="10-digit number" required>
+            </div>
+
+            <div>
+              <label class="field" for="dob">Date of Birth *</label>
+              <input id="dob" name="dob" type="date"
+                min="1900-01-01" required>
+            </div>
+
+            <div class="full">
+              <label class="field" for="email">
+                Email Address <span class="optional">(optional)</span>
+              </label>
+              <input id="email" name="email" type="email"
+                autocomplete="email" maxlength="254"
+                placeholder="you@example.com">
+            </div>
+
+            <div class="full">
+              <label class="field" for="gender">
+                Gender <span class="optional">(optional)</span>
+              </label>
+              <select id="gender" name="gender">
+                <option value="">Select an option</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Non-binary</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="consents">
+            <strong>Marketing preferences</strong>
+            <div class="optional">
+              Optional. You may withdraw either preference later.
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="whatsappConsent">
+              <span>I agree to receive café offers and updates on WhatsApp.</span>
+            </label>
+
+            <label class="check">
+              <input type="checkbox" id="emailConsent">
+              <span>I agree to receive café offers and updates by email.</span>
+            </label>
+          </div>
+
+          <p class="sub">
+            Your details will be stored by the café for registration.
+            Marketing messages are optional.
+          </p>
+
+          <div id="formError" class="notice error" role="alert" hidden></div>
+
+          <button id="submitButton" class="primary" type="submit">
+            <span id="spinner" class="spinner" hidden></span>
+            <span id="buttonText">Register Now</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="successView" hidden>
+        <h2>Registration Complete</h2>
+        <div class="notice success" role="status">
+          Welcome! Your registration has been saved.
+        </div>
+        <p>Customer ID <strong id="customerId"></strong></p>
+        <p>Save this withdrawal token to manage your marketing preferences.</p>
+        <input id="receiptToken" readonly aria-label="Withdrawal token">
+        <button class="link" id="copyToken" type="button">Copy token</button>
+        <p id="copyStatus" class="optional" role="status"></p>
+      </div>
+
+      <div id="withdrawView" hidden>
+        <h2>Marketing Preferences</h2>
+        <p class="sub">Enter the withdrawal token from your registration receipt.</p>
+
+        <form id="withdrawForm">
+          <label class="field" for="token">Withdrawal Token</label>
+          <input id="token" required autocomplete="off">
+
+          <label class="check">
+            <input id="withdrawWhatsApp" type="checkbox">
+            Stop WhatsApp marketing
+          </label>
+
+          <label class="check">
+            <input id="withdrawEmail" type="checkbox">
+            Stop email marketing
+          </label>
+
+          <div id="withdrawMessage" class="notice" role="status" hidden></div>
+          <button class="primary" id="withdrawButton" type="submit">
+            Update Preferences
+          </button>
+        </form>
+      </div>
+
+      <button class="link" id="toggleView" type="button">
+        Manage marketing preferences
+      </button>
+    </section>
+
+    <footer>© <span id="year"></span> Café Customer Registration</footer>
+  </main>
+
+  <script>
+    // Change this to your café name to match Code.gs.
+    const CAFE_NAME = 'The Coffee Café';
+
+    const $ = id => document.getElementById(id);
+
+    $('cafeName').textContent = CAFE_NAME;
+    $('year').textContent = new Date().getFullYear();
+
+    const today = new Date();
+    $('dob').max = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, '0'),
+      String(today.getDate()).padStart(2, '0')
+    ].join('-');
+
+    function setLoading(loading) {
+      $('submitButton').disabled = loading;
+      $('spinner').hidden = !loading;
+      $('buttonText').textContent = loading ? 'Registering…' : 'Register Now';
+    }
+
+    function showError(message) {
+      $('formError').textContent = message;
+      $('formError').hidden = false;
+    }
+
+    $('registrationForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      $('formError').hidden = true;
+
+      const data = {
+        name: $('name').value.trim(),
+        mobile: $('mobile').value.trim(),
+        email: $('email').value.trim(),
+        dob: $('dob').value,
+        gender: $('gender').value,
+        whatsappConsent: $('whatsappConsent').checked,
+        emailConsent: $('emailConsent').checked
+      };
+
+      if (data.emailConsent && !data.email) {
+        showError('Add your email address to receive email offers.');
+        return;
+      }
+
+      setLoading(true);
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          setLoading(false);
+
+          if (!result || !result.ok) {
+            showError(result?.message || 'Registration failed. Please try again.');
+            return;
+          }
+
+          $('customerId').textContent = result.customerId;
+          $('receiptToken').value = result.withdrawalToken;
+          $('token').value = result.withdrawalToken;
+          $('registrationView').hidden = true;
+          $('successView').hidden = false;
+          $('registrationForm').reset();
+        })
+        .withFailureHandler(function() {
+          setLoading(false);
+          showError('Unable to confirm registration. Please try again.');
+        })
+        .registerCustomer(data);
+    });
+
+    let showingPreferences = false;
+
+    $('toggleView').addEventListener('click', function() {
+      showingPreferences = !showingPreferences;
+
+      $('withdrawView').hidden = !showingPreferences;
+      $('registrationView').hidden = showingPreferences;
+      $('successView').hidden = true;
+
+      $('toggleView').textContent = showingPreferences
+        ? 'Back to registration'
+        : 'Manage marketing preferences';
+    });
+
+    $('withdrawForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const whatsapp = $('withdrawWhatsApp').checked;
+      const email = $('withdrawEmail').checked;
+      const message = $('withdrawMessage');
+
+      function report(text, ok) {
+        message.textContent = text;
+        message.className = 'notice ' + (ok ? 'success' : 'error');
+        message.hidden = false;
+        $('withdrawButton').disabled = false;
+      }
+
+      if (!whatsapp && !email) {
+        report('Select at least one preference.', false);
+        return;
+      }
+
+      $('withdrawButton').disabled = true;
+      message.hidden = true;
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          report(result?.message || 'Unable to update preferences.',
+            result?.ok === true);
+        })
+        .withFailureHandler(function() {
+          report('Unable to update preferences. Please try again.', false);
+        })
+        .withdrawConsent($('token').value.trim(), whatsapp, email);
+    });
+
+    $('copyToken').addEventListener('click', async function() {
+      try {
+        await navigator.clipboard.writeText($('receiptToken').value);
+        $('copyStatus').textContent = 'Token copied.';
+      } catch {
+        $('receiptToken').select();
+        $('copyStatus').textContent = 'Select and copy the token manually.';
+      }
+    });
+  </script>
+</body>
+</html>
